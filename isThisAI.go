@@ -59,7 +59,7 @@ func (i *ImageToGuess) answerHandler(w http.ResponseWriter, r *http.Request) {
 		log.Fatal(err)
 	}
 	// In terms of cors here, it has to be `localhost`, not `127.0.0.1`
-	w.Header().Set("Access-Control-Allow-Origin", "http://localhost:4321")
+	// w.Header().Set("Access-Control-Allow-Origin", "http://localhost:4321")
 	w.Write(j)
 	i.NextImage()
 }
@@ -75,5 +75,6 @@ func main() {
 
 	http.HandleFunc("/", image.imageHandler)
 	http.HandleFunc("/answer", image.answerHandler)
-	log.Fatal(http.ListenAndServe(":4321", nil))
+	// WARN: not working:
+	log.Fatal(http.ListenAndServeTLS(":4321", "./cert/is_this_ai.crt", "./cert/is_this_ai.key", nil))
 }

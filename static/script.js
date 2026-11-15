@@ -13,7 +13,7 @@ if (yesButton == null ||
 }
 else {
     yesButton.addEventListener("click", async () => {
-        const answerUrl = "http://127.0.0.1:4321/answer";
+        const answerUrl = "https://xreality.space/answer";
         const res = await fetch(answerUrl);
         if (!res.ok) {
             throw new Error(`Response status: ${res.status}`);
@@ -39,7 +39,7 @@ else {
         }
     });
     noButton.addEventListener("click", async () => {
-        const answerUrl = "http://127.0.0.1:4321/answer";
+        const answerUrl = "https://xreality.space/answer";
         const res = await fetch(answerUrl);
         if (!res.ok) {
             throw new Error(`Response status: ${res.status}`);
