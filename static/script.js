@@ -21,7 +21,11 @@ else {
     });
     yesButton.addEventListener("click", async () => {
         const answerUrl = "https://xreality.space/answer";
-        const res = await fetch(answerUrl);
+        const res = await fetch(answerUrl, {
+            method: "POST",
+            credentials: "include",
+            body: JSON.stringify({ isThisAI: true }),
+        });
         if (!res.ok) {
             throw new Error(`Response status: ${res.status}`);
         }
@@ -45,7 +49,11 @@ else {
     });
     noButton.addEventListener("click", async () => {
         const answerUrl = "https://xreality.space/answer";
-        const res = await fetch(answerUrl);
+        const res = await fetch(answerUrl, {
+            method: "POST",
+            credentials: "include",
+            body: JSON.stringify({ isThisAI: false }),
+        });
         if (!res.ok) {
             throw new Error(`Response status: ${res.status}`);
         }
