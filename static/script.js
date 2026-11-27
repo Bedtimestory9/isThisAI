@@ -3,38 +3,43 @@ const guessImg = document.querySelector("#guess-img");
 const questDiv = document.querySelector(".quest-content");
 const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
-const flipBoxBack = document.querySelector(".flip-box-back");
-const flipBoxInner = document.querySelector(".flip-box-inner");
+const overlay = document.querySelector("#overlay");
+const banner = document.querySelector(".is-this-ai b");
+const SLEEP_TIME = 0;
 if (yesButton == null ||
     noButton == null ||
-    flipBoxInner == null ||
-    flipBoxBack == null) {
-    throw new Error(`Some or all of the elements inside quest-div don't exist!`);
+    guessImg == null ||
+    overlay == null ||
+    questDiv == null ||
+    banner == null) {
+    document.body.innerText = "Some of the elements declared don't exist.";
 }
 else {
+    guessImg.addEventListener("click", () => {
+        guessImg.classList.toggle("guess-img-zoomin");
+        guessImg.classList.toggle("guess-img-zoomout");
+    });
     yesButton.addEventListener("click", async () => {
         const answerUrl = "https://xreality.space/answer";
         const res = await fetch(answerUrl);
         if (!res.ok) {
             throw new Error(`Response status: ${res.status}`);
         }
-        const answer = await res.json();
-        if (answer.IsThisAI == true) {
-            flipBoxBack.style.cssText = "background-color: rgb(190, 201, 126);";
-            flipBoxBack.append("🎉 You are right! This image is AI generated.");
-            flipBoxInner.style.cssText = "transform: rotateY(180deg);";
+        const image = await res.json();
+        if (image.IsThisAI == true) {
+            banner.style.color = "rgb(190, 201, 126)";
+            banner.textContent = "🎉 You are right! This image is AI generated.";
             yesButton.disabled = true;
             noButton.disabled = true;
-            await new Promise((r) => setTimeout(r, 3000));
+            await new Promise((r) => setTimeout(r, SLEEP_TIME));
             window.location.reload();
         }
         else {
-            flipBoxBack.style.cssText = "background-color: rgb(248, 154, 138) ;";
-            flipBoxBack.append("No, this image is created by human.");
-            flipBoxInner.style.cssText = "transform: rotateY(180deg);";
+            banner.style.color = "rgb(248, 154, 138)";
+            banner.textContent = "No, this image is created by human.";
             yesButton.disabled = true;
             noButton.disabled = true;
-            await new Promise((r) => setTimeout(r, 3000));
+            await new Promise((r) => setTimeout(r, SLEEP_TIME));
             window.location.reload();
         }
     });
@@ -44,23 +49,21 @@ else {
         if (!res.ok) {
             throw new Error(`Response status: ${res.status}`);
         }
-        const answer = await res.json();
-        if (answer.IsThisAI == true) {
-            flipBoxBack.style.cssText = "background-color: rgb(248, 154, 138) ;";
-            flipBoxBack.append("Yes, this image is AI generated.");
-            flipBoxInner.style.cssText = "transform: rotateY(180deg);";
+        const image = await res.json();
+        if (image.IsThisAI == true) {
+            banner.style.color = "rgb(248, 154, 138)";
+            banner.textContent = "No, this image is AI generated.";
             yesButton.disabled = true;
             noButton.disabled = true;
-            await new Promise((r) => setTimeout(r, 3000));
+            await new Promise((r) => setTimeout(r, SLEEP_TIME));
             window.location.reload();
         }
         else {
-            flipBoxBack.style.cssText = "background-color: rgb(190, 201, 126);";
-            flipBoxBack.append("🎉 You are right, this image is created by human.");
-            flipBoxInner.style.cssText = "transform: rotateY(180deg);";
+            banner.style.color = "rgb(190, 201, 126)";
+            banner.textContent = "🎉 You are right, this image is created by human.";
             yesButton.disabled = true;
             noButton.disabled = true;
-            await new Promise((r) => setTimeout(r, 3000));
+            await new Promise((r) => setTimeout(r, SLEEP_TIME));
             window.location.reload();
         }
     });
