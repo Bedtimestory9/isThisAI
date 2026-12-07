@@ -5,7 +5,7 @@ const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
 const overlay = document.querySelector("#overlay");
 const banner = document.querySelector(".is-this-ai b");
-const SLEEP_TIME = 0;
+const SLEEP_TIME = 3_000;
 if (yesButton == null ||
     noButton == null ||
     guessImg == null ||

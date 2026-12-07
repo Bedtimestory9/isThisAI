@@ -10,7 +10,7 @@ type Image = {
   IsThisAI: boolean;
 };
 
-const SLEEP_TIME = 0;
+const SLEEP_TIME = 3_000;
 
 if (
   yesButton == null ||

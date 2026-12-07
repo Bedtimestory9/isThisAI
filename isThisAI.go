@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"html/template"
 	"io"
 	"log"
@@ -104,8 +103,6 @@ func (s *SessionManager) cookieMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		cookie, err := r.Cookie("sess-cookie")
 		if err != nil {
-			fmt.Println("cookie:", cookie)
-			fmt.Println("error goes thru here: ", err)
 			session := s.CreateSess(w, r)
 
 			ctx := r.Context()
@@ -113,8 +110,6 @@ func (s *SessionManager) cookieMiddleware(next http.Handler) http.Handler {
 			r = r.WithContext(ctx)
 		} else {
 			cookieAsID := cookie.Value
-			fmt.Println("error free goes through here")
-			fmt.Println("cookie as ID", cookieAsID)
 
 			ctx := r.Context()
 			ctx = ContextWithSessID(ctx, cookieAsID)
@@ -293,9 +288,15 @@ func main() {
 	assetFS := http.FileServer(http.Dir("./asset"))
 	http.Handle("/asset/", http.StripPrefix("/asset/", assetFS))
 
+	// serve random files
+	http.HandleFunc("/sample.xliff", func(w http.ResponseWriter, h *http.Request) {
+		http.ServeFile(w, h, "./filesToServe/vendor-review_lilt_aem_xlf_en-US_zh-CN_Tran_safety-certification.xlf.zhCN.xliff")
+	})
+
 	s := InitSessManager()
 
 	http.Handle("/", s.cookieMiddleware(s.ImageHandler()))
 	http.Handle("/answer", s.cookieMiddleware(s.answerMiddleware(s.afterAnswerHandler())))
+
 	log.Fatal(http.ListenAndServe(":4321", nil))
 }
