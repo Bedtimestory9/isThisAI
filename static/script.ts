@@ -28,7 +28,7 @@ if (
   });
 
   yesButton.addEventListener("click", async () => {
-    const answerUrl = "http://localhost:4321/answer"; // production: http://xreality.space/answer
+    const answerUrl = "http://localhost:4321/answer"; // production: http://xreality.space:4322/answer
     const res = await fetch(answerUrl, {
       method: "POST",
       credentials: "include",
@@ -56,7 +56,7 @@ if (
   });
 
   noButton.addEventListener("click", async () => {
-    const answerUrl = "http://localhost:4321/answer"; // production: http://xreality.space/answer
+    const answerUrl = "http://localhost:4321/answer"; // production: http://xreality.space:4322/answer
     const res = await fetch(answerUrl, {
       method: "POST",
       credentials: "include",
