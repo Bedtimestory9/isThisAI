@@ -4,6 +4,7 @@ package session
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"html/template"
 	"io"
 	"log"
@@ -96,6 +97,9 @@ func SessIDFromContext(ctx context.Context) (string, bool) {
 
 func (s *SessionManager) CookieMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// INFO: For in memory data structure monitor only
+		fmt.Println("sessions map size: ", len(s.sessions))
+
 		cookie, err := r.Cookie("sess-cookie")
 		if err != nil {
 			session := s.CreateSess(w, r)
@@ -146,12 +150,40 @@ func (s *SessionManager) ImageHandler() http.Handler {
 		if err != nil {
 			log.Fatal(err)
 		}
+
+		// Wrap session in byte
+		// b, err := json.Marshal(session)
+		// if err != nil {
+		// 	log.Fatal("marshalling session in image handler failed!")
+		// }
+		// // Using an interface{} type to pass this session as JSON value
+		// m := map[string]any{}
+		// err = json.Unmarshal(b, &m)
+		// if err != nil {
+		// 	log.Fatal("unmarshalling map in image handler failed!")
+		// }
+		// fmt.Println("m value:", m)
+		//
+		// t.Execute(w, m)
+
 		t.Execute(w, session)
+
 	})
 }
 
 // Session Image Functions
 
+// GetSessImageTotalAndID only get totalImage & id for use in "/" endpoint
+func (s *Session) GetSessImageTotalAndID() *Session {
+	return &Session{
+		TotalImages: InitSess(15).TotalImages,
+		Data: &ImageToGuess{
+			ID: s.Data.ID,
+		},
+	}
+}
+
+// SessGetImage get all of the data of image
 func (s *Session) SessGetImage() *ImageToGuess {
 	return &ImageToGuess{
 		ID:       s.Data.ID,
@@ -195,11 +227,11 @@ func (s *SessionManager) AnswerMiddleware(next http.Handler) http.Handler {
 
 		i := session.SessGetImage()
 
-		j, err := json.Marshal(i)
+		imageJSON, err := json.Marshal(i)
 		if err != nil {
-			log.Fatal("Marshalling next image failed!", err)
+			log.Fatal("Marshalling image failed!", err)
 		}
-		w.Write(j)
+		w.Write(imageJSON)
 
 		ctx = ContextWithSessID(ctx, sessid)
 		r = r.WithContext(ctx)

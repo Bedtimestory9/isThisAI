@@ -5,6 +5,9 @@ html {
 }
 
 body {
+  font:
+    1em "Fira Sans",
+    sans-serif;
   background-color: #f0ebdf;
 }
 
@@ -25,17 +28,14 @@ body {
 .is-this-ai {
   width: 100vw;
   height: 10rem;
+  color: #3e5f9d;
   position: fixed;
-  top: 1rem;
+  top: 0;
   text-align: center;
   font-size: 30px;
   display: flex;
+  justify-content: center;
   flex-direction: column;
-}
-
-.progress {
-  font-size: 20px;
-  color: rgb(135, 154, 57);
 }
 
 .img-div {
@@ -89,6 +89,7 @@ body {
   width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 150px;
 }
 
@@ -96,9 +97,7 @@ body {
   font-size: 30px;
   height: 60px;
   width: 100px;
-  border-radius: 5px;
-  border: 1px solid rgb(111, 110, 105);
-  color: white;
+  border-radius: 2px;
 }
 
 .answer-button:disabled {
@@ -106,23 +105,61 @@ body {
 }
 
 #yes-button {
-  background: rgb(102, 128, 11);
+  border: 2px solid #3e5f9d;
+  background-color: transparent;
+  color: #3e5f9d;
+  transition:
+    background-color,
+    color 0.5s;
 }
 #yes-button:hover {
-  background: rgb(135, 154, 57);
+  color: white;
+  background: #3e5f9d;
 }
 #yes-button:active {
-  background: rgb(102, 128, 11);
+  background: #6c87b2;
 }
 
 #no-button {
-  background: rgb(175, 48, 41);
+  border: 2px solid rgb(175, 48, 41);
+  background-color: transparent;
+  color: rgb(175, 48, 41);
+  transition:
+    background-color,
+    color 0.5s;
 }
 #no-button:hover {
-  background: rgb(209, 77, 65);
+  color: white;
+  background: rgb(175, 48, 41);
 }
 #no-button:active {
-  background: rgb(175, 48, 41);
+  background: rgb(209, 77, 65);
+}
+
+.progress {
+  width: 10rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.progress-text {
+  font-size: 20px;
+  color: rgb(135, 154, 57);
+}
+
+.progress-container {
+  height: 3rem;
+  width: 8rem;
+  border: 2px solid rgb(135, 154, 57);
+  border-radius: 2px;
+}
+
+.progress-bar {
+  height: 3rem;
+  width: 0;
+  background-color: rgb(135, 154, 57);
 }
 
 @media (width < 90rem) {

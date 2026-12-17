@@ -13,23 +13,27 @@ type MediaToGuess struct {
 }
 
 type ImageToGuess struct {
-	ID         int
-	IsThisAI   bool
-	Difficulty int // 1 --easiest, to 5 --hardest
+	// TODO: Make the ID as the in memory index for the container,
+	// rather than having a overall index in sessiona
+	// this case I don't have to change the code
+	ID         int  `json:"id"`
+	IsThisAI   bool `json:"isThisAI"`
+	Difficulty int  // 1 --easiest, to 5 --hardest
 	Credit     string
+	Alt        string
 }
 
 type VideoToGuess struct {
 	ID         int
 	IsThisAI   bool
-	Difficulty int // 1 --easiest, to 5 --hardest
+	Difficulty int
 	Credit     string
 }
 
 type GifToGuess struct {
 	ID         int
 	IsThisAI   bool
-	Difficulty int // 1 --easiest, to 5 --hardest
+	Difficulty int
 	Credit     string
 }
 

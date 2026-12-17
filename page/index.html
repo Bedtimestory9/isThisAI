@@ -13,11 +13,8 @@
       <div class="quest-content">
         <div class="is-this-ai">
           <b>Is this AI? </b>
-          {{ if le .Data.ID .ContainerSize }}
-          <b class="progress">{{ .Data.ID }} / {{ .ContainerSize }}</b>
-          {{ end }}
         </div>
-        {{ if le .Data.ID .ContainerSize }}
+        {{ if le .Data.ID .TotalImages }}
         <img
           id="guess-img"
           class="guess-img-zoomout"
@@ -37,6 +34,14 @@
             <button class="answer-button" id="yes-button" type="button">
               Yes
             </button>
+            <div class="progress">
+              {{ if le .Data.ID .TotalImages }}
+              <b class="progress-text">{{ .Data.ID }} / {{ .TotalImages }}</b>
+              <div class="progress-container">
+                <div class="progress-bar"></div>
+              </div>
+              {{ end }}
+            </div>
             <button class="answer-button" id="no-button" type="button">
               No
             </button>
