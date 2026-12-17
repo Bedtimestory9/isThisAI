@@ -50,5 +50,9 @@
       </div>
     </div>
     <script src="/static/script.js"></script>
+    <script>
+      const progress = document.querySelector(".progress-bar");
+      progress.style.width = "{{ .ID }}";
+    </script>
   </body>
 </html>

@@ -5,27 +5,17 @@ const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
 const overlay = document.querySelector("#overlay");
 const banner = document.querySelector(".is-this-ai b");
-const progress = document.querySelector(".progress-bar");
 const SLEEP_TIME = 3_000;
-void (async function main() {
+void (async function () {
     if (yesButton == null ||
         noButton == null ||
         guessImg == null ||
         overlay == null ||
         questDiv == null ||
-        banner == null ||
-        progress == null) {
+        banner == null) {
         document.body.innerText = "Some of the elements declared don't exist.";
     }
     else {
-        // const sessRes = await fetch("http://localhost:4321");
-        // if (!sessRes.ok) {
-        //   throw new Error(`Response status: ${sessRes.status}`);
-        // }
-        // const sess: Session = await sessRes.json();
-        // console.log(sess);
-        // let progressBarWidth = sess.data.id / sess.totalImage;
-        // progress.style.width = progressBarWidth.toString();
         guessImg.addEventListener("click", () => {
             guessImg.classList.toggle("guess-img-zoomin");
             guessImg.classList.toggle("guess-img-zoomout");
