@@ -11,6 +11,14 @@ body {
   background-color: #f0ebdf;
 }
 
+@font-face {
+  font-family: "Din Kursiv";
+  src: url("/asset/font/DinKursivschriftEng.otf");
+  font-weight: normal;
+  font-size: normal;
+  font-display: swap;
+}
+
 .quest-div {
   height: 100vh;
   display: flex;
@@ -26,13 +34,15 @@ body {
 }
 
 .is-this-ai {
+  border: 1px #3e5f9d dashed;
+  font-family: "Din Kursiv";
   width: 100vw;
-  height: 10rem;
+  height: 12rem;
   color: #3e5f9d;
   position: fixed;
   top: 0;
   text-align: center;
-  font-size: 30px;
+  font-size: 10rem;
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -46,28 +56,39 @@ body {
   align-items: center;
 }
 
+.hide {
+  visibility: hidden;
+}
+
 #overlay {
+  z-index: 8;
   position: absolute;
+  top: 0;
   bottom: 0;
   left: 0;
   right: 0;
   background-color: #d1ccbf;
   overflow: hidden;
-  width: 100%;
-  height: 100%;
-  visibility: hidden;
+  width: 100vw;
+  height: 100vh;
 }
 
 #guess-img {
+  transition:
+    width,
+    height 1s ease-in-out;
 }
 
 .guess-img-zoomout {
+  z-index: 9;
   max-width: 80rem;
   max-height: 50rem;
   cursor: zoom-in;
+  box-shadow: 5px 5px 5px grey;
 }
 
 .guess-img-zoomin {
+  z-index: 9;
   cursor: zoom-out;
   height: 100vh;
   top: 0;
@@ -86,11 +107,11 @@ body {
 
 .button-div {
   /* max width of image + padding of flipbox front */
-  width: 100%;
+  width: calc(500px + 20px + 20px + 100px);
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 150px;
+  flex: 1;
 }
 
 .answer-button {
@@ -105,6 +126,7 @@ body {
 }
 
 #yes-button {
+  flex: 0.3;
   border: 2px solid #3e5f9d;
   background-color: transparent;
   color: #3e5f9d;
@@ -121,6 +143,7 @@ body {
 }
 
 #no-button {
+  flex: 0.3;
   border: 2px solid rgb(175, 48, 41);
   background-color: transparent;
   color: rgb(175, 48, 41);
@@ -137,7 +160,8 @@ body {
 }
 
 .progress {
-  width: 10rem;
+  flex: 1;
+  width: 15rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -151,15 +175,16 @@ body {
 
 .progress-container {
   height: 3rem;
-  width: 8rem;
+  width: 12rem;
   border: 2px solid rgb(135, 154, 57);
   border-radius: 2px;
 }
 
 .progress-bar {
   height: 3rem;
-  width: 0;
   background-color: rgb(135, 154, 57);
+
+  /* transition: width 1s ease-in-out; */
 }
 
 @media (width < 90rem) {
@@ -168,5 +193,9 @@ body {
   }
   .guess-img-zoomout {
     max-width: 38rem;
+  }
+
+  .button-div {
+    width: 90vw;
   }
 }

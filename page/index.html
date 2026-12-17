@@ -8,11 +8,11 @@
   </head>
 
   <body>
-    <div id="overlay"></div>
+    <div id="overlay" class="hide"></div>
     <div class="quest-div">
       <div class="quest-content">
         <div class="is-this-ai">
-          <b>Is this AI? </b>
+          <p>is this AI?</p>
         </div>
         {{ if le .Data.ID .TotalImages }}
         <img
@@ -52,7 +52,12 @@
     <script src="/static/script.js"></script>
     <script>
       const progress = document.querySelector(".progress-bar");
-      progress.style.width = "{{ .ID }}";
+      const parsedID = parseInt("{{ .Data.ID }}");
+      const parsedTotalImages = parseInt("{{ .TotalImages }}");
+      calWidth = (parsedID / parsedTotalImages) * 100;
+      console.log(calWidth);
+      progress.setAttribute("style", `width: ${calWidth}%;`);
+      console.log(progress);
     </script>
   </body>
 </html>

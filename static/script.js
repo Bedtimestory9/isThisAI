@@ -4,7 +4,7 @@ const questDiv = document.querySelector(".quest-content");
 const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
 const overlay = document.querySelector("#overlay");
-const banner = document.querySelector(".is-this-ai b");
+const banner = document.querySelector(".is-this-ai p");
 const SLEEP_TIME = 3_000;
 void (async function () {
     if (yesButton == null ||
@@ -19,6 +19,7 @@ void (async function () {
         guessImg.addEventListener("click", () => {
             guessImg.classList.toggle("guess-img-zoomin");
             guessImg.classList.toggle("guess-img-zoomout");
+            overlay.classList.toggle("hide");
         });
         yesButton.addEventListener("click", async () => {
             const answerUrl = "http://localhost:4321/answer"; // Dev
@@ -34,7 +35,7 @@ void (async function () {
             const image = await res.json();
             if (image.isThisAI == true) {
                 banner.style.color = "rgb(190, 201, 126)";
-                banner.textContent = "🎉 You are right! This image is AI generated.";
+                banner.textContent = "🎉 You are right! This is AI generated";
                 yesButton.disabled = true;
                 noButton.disabled = true;
                 await new Promise((r) => setTimeout(r, SLEEP_TIME));
@@ -42,8 +43,7 @@ void (async function () {
             }
             else {
                 banner.style.color = "rgb(248, 154, 138)";
-                banner.textContent =
-                    "Wrong, this image is created by human, going back...";
+                banner.textContent = "Wrong, this is created by human, going back...";
                 yesButton.disabled = true;
                 noButton.disabled = true;
                 await new Promise((r) => setTimeout(r, SLEEP_TIME));
@@ -64,7 +64,7 @@ void (async function () {
             const image = await res.json();
             if (image.isThisAI == true) {
                 banner.style.color = "rgb(248, 154, 138)";
-                banner.textContent = "Wrong, this image is AI generated, going back...";
+                banner.textContent = "Wrong, this is AI generated, going back...";
                 yesButton.disabled = true;
                 noButton.disabled = true;
                 await new Promise((r) => setTimeout(r, SLEEP_TIME));
@@ -72,8 +72,7 @@ void (async function () {
             }
             else {
                 banner.style.color = "rgb(190, 201, 126)";
-                banner.textContent =
-                    "🎉 You are right, this image is created by human.";
+                banner.textContent = "🎉 You are right, this is created by human";
                 yesButton.disabled = true;
                 noButton.disabled = true;
                 await new Promise((r) => setTimeout(r, SLEEP_TIME));
