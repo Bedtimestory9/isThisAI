@@ -2,17 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width" />
     <title>Is this AI?</title>
     <link href="/static/style.css" type="text/css" rel="stylesheet" />
   </head>
 
   <body>
-    <div id="overlay" class="hide"></div>
+    <!-- <div id="overlay" class="hide"></div> -->
     <div class="quest-div">
       <div class="quest-content">
+        <div class="toast-div"><p class="toast"></p></div>
         <div class="is-this-ai">
-          <p>is this AI?</p>
+          <p class="banner">is this AI?</p>
         </div>
         {{ if le .Data.ID .TotalImages }}
         <img
@@ -32,7 +33,7 @@
         <div class="answer-div">
           <div class="button-div">
             <button class="answer-button" id="yes-button" type="button">
-              Yes
+              AI
             </button>
             <div class="progress">
               {{ if le .Data.ID .TotalImages }}
@@ -43,7 +44,7 @@
               {{ end }}
             </div>
             <button class="answer-button" id="no-button" type="button">
-              No
+              Not AI
             </button>
           </div>
         </div>
@@ -55,9 +56,8 @@
       const parsedID = parseInt("{{ .Data.ID }}");
       const parsedTotalImages = parseInt("{{ .TotalImages }}");
       calWidth = (parsedID / parsedTotalImages) * 100;
-      console.log(calWidth);
+      // INFO: console will error on last image
       progress.setAttribute("style", `width: ${calWidth}%;`);
-      console.log(progress);
     </script>
   </body>
 </html>
