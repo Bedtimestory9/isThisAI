@@ -42,8 +42,8 @@ void (async function () {
             questDiv.classList.toggle("untouchable");
         });
         yesButton.addEventListener("click", async () => {
-            const answerUrl = "http://localhost:4321/answer"; // Dev
-            // const answerUrl = "https://xreality.space:4322/answer"; // Prod
+            // const answerUrl = "http://localhost:4321/answer"; // Dev
+            const answerUrl = "https://xreality.space:4322/answer"; // Prod
             const res = await fetch(answerUrl, {
                 method: "POST",
                 credentials: "include",
@@ -79,8 +79,8 @@ void (async function () {
             }
         });
         noButton.addEventListener("click", async () => {
-            const answerUrl = "http://localhost:4321/answer"; // Dev
-            // const answerUrl = "https://xreality.space:4322/answer"; // Prod
+            // const answerUrl = "http://localhost:4321/answer"; // Dev
+            const answerUrl = "https://xreality.space:4322/answer"; // Prod
             const res = await fetch(answerUrl, {
                 method: "POST",
                 credentials: "include",
