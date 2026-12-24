@@ -2,7 +2,7 @@ html {
   font-size: 62.5%;
   box-sizing: border-box;
   margin: 0;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 body {
@@ -13,7 +13,7 @@ body {
 }
 
 .quest-div {
-  height: 100vh;
+  height: 90vh;
   display: flex;
   align-items: center;
 }
@@ -88,18 +88,9 @@ body {
   display: none;
 }
 
-/* #overlay { */
-/*   z-index: 8; */
-/*   position: absolute; */
-/*   top: 0; */
-/*   bottom: 0; */
-/*   left: 0; */
-/*   right: 0; */
-/*   background-color: #d1ccbf; */
-/*   overflow: hidden; */
-/*   width: 100%; */
-/*   height: 100%; */
-/* } */
+.untouchable {
+  touch-action: none;
+}
 
 .guess-img-zoomout {
   z-index: 8;
@@ -120,8 +111,26 @@ body {
   right: 0;
   position: absolute;
   margin: auto;
-  /* TODO: still need to verifi if it works  */
-  touch-action: none;
+}
+
+#overlay {
+}
+
+#overlay-bg {
+  z-index: 8;
+  left: 0;
+  top: 0;
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  background-color: grey;
+  display: flex;
+  align-items: center;
+}
+
+#overlay-img {
+  width: 100vw;
+  /* height: 100vh; */
 }
 
 .answer-div {
@@ -216,13 +225,13 @@ body {
   /* transition: width 1s ease-in-out; */
 }
 
-@media (width < 80rem) {
+@media (width < 90rem) {
   .quest-content {
     width: 100%;
   }
 
   .guess-img-zoomout {
-    max-width: 38rem;
+    max-width: 90vw;
   }
 
   .button-div {

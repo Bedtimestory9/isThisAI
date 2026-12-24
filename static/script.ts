@@ -1,10 +1,17 @@
+const deviceMeta = document.querySelector<HTMLMetaElement>(
+  'meta[name="viewport"]',
+);
+
 const guessImg = document.querySelector<HTMLImageElement>("#guess-img");
-const questDiv = document.querySelector<HTMLDivElement>(".quest-content");
-const yesButton = document.querySelector<HTMLButtonElement>("#yes-button");
-const noButton = document.querySelector<HTMLButtonElement>("#no-button");
+const overlayImage = document.querySelector<HTMLImageElement>("#overlay-img");
+
+const questDiv = document.querySelector<HTMLDivElement>(".quest-div");
 const banner = document.querySelector<HTMLDivElement>(".banner");
 const bannerDiv = document.querySelector<HTMLDivElement>(".is-this-ai");
-const deviceMeta = document.querySelector('meta[name="viewport"]');
+const overlay = document.querySelector<HTMLDivElement>("#overlay");
+
+const yesButton = document.querySelector<HTMLButtonElement>("#yes-button");
+const noButton = document.querySelector<HTMLButtonElement>("#no-button");
 
 type Image = {
   id: number;
@@ -21,13 +28,16 @@ void (async function () {
     questDiv == null ||
     banner == null ||
     bannerDiv == null ||
-    deviceMeta == null
+    deviceMeta == null ||
+    overlay == null ||
+    overlayImage == null
   ) {
     document.body.innerText = "Some of the elements declared don't exist.";
   } else {
     guessImg.addEventListener("click", () => {
-      guessImg.classList.toggle("guess-img-zoomin");
-      guessImg.classList.toggle("guess-img-zoomout");
+      overlayImage.classList.toggle("hide");
+      overlay.classList.toggle("hide");
+      questDiv.classList.toggle("untouchable");
 
       if (guessImg.classList.contains("guess-img-zoomin")) {
         // INFO:This will allow the zoomin image to expand the viewport
@@ -41,6 +51,12 @@ void (async function () {
         deviceMeta.setAttribute("content", "width=device-width");
       }
     });
+
+    overlayImage.addEventListener("click", () => {
+      overlayImage.classList.toggle("hide");
+      overlay.classList.toggle("hide");
+      questDiv.classList.toggle("untouchable");
+    })
 
     yesButton.addEventListener("click", async () => {
       const answerUrl = "http://localhost:4321/answer"; // Dev

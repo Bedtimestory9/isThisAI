@@ -8,7 +8,6 @@
   </head>
 
   <body>
-    <!-- <div id="overlay" class="hide"></div> -->
     <div class="quest-div">
       <div class="quest-content">
         <div class="toast-div"><p class="toast"></p></div>
@@ -48,6 +47,16 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+    <div id="overlay" class="hide">
+      <div id="overlay-bg">
+        <img
+          id="overlay-img"
+          class="hide"
+          src="/asset/{{ .Data.ID }}.jpeg"
+          alt="overlay on image to guess"
+        />
       </div>
     </div>
     <script src="/static/script.js"></script>
