@@ -1,0 +1,9 @@
+isThisAI
+./static/script.d.ts
+./static/script.js.map
+./static/script.d.ts.map
+
+# server side
+filesToServe
+cert
+

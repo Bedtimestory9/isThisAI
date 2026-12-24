@@ -2,40 +2,79 @@ html {
   font-size: 62.5%;
   box-sizing: border-box;
   margin: 0;
+  overflow-x: hidden;
 }
 
 body {
+  font:
+    1em "Fira Sans",
+    sans-serif;
   background-color: #f0ebdf;
 }
 
 .quest-div {
-  height: 100vh;
+  height: 90vh;
   display: flex;
   align-items: center;
-
+}
 
 .quest-content {
+  margin: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 50px;
 }
 
 .is-this-ai {
-  width: 100vw;
+  border-bottom: 1px #3e5f9d solid;
+  font-style: italic;
+  font-weight: 600;
+  width: 100%;
   height: 10rem;
   position: fixed;
-  top: 1rem;
-  text-align: center;
-  font-size: 30px;
+  top: 0;
+  font-size: 7rem;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.progress {
-  font-size: 20px;
-  color: rgb(135, 154, 57);
+.banner {
+  /* INFO: without margin:0, browser will generate user agent stylesheet and blow this all up */
+  margin: 0;
+  color: #3e5f9d;
+  transition: color 0.5s;
+  text-transform: capitalize;
 }
+
+/* .toast-div { */
+/*   display: flex; */
+/*   justify-content: center; */
+/*   /* can not use `fixed`, z-index will not work */
+*/
+/*   position: absolute; */
+/*   top: 12rem; */
+/* } */
+
+
+/* .toast { */
+/*   /* INFO: without margin:0, browser will generate user agent stylesheet and blow this all up */ */
+/*   font: */
+/*     2em "Fira Sans", */
+/*     sans-serif; */
+/*   margin: 0; */
+/*   max-width: 70vw; */
+/*   z-index: 9; */
+/*   /* width: 70vw; */ */
+/*   color: #343331; */
+/*   padding: 0.8em; */
+/*   border-radius: 2px; */
+/*   border-width: 1px; */
+/*   border-style: solid; */
+/*   border-color: transparent; */
+/*   opacity: 0.9; */
+/* } */
 
 .img-div {
   /* image + padding of flipbox front + 100px of empty space */
@@ -45,35 +84,53 @@ body {
   align-items: center;
 }
 
-#overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: #d1ccbf;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
-  visibility: hidden;
+.hide {
+  display: none;
 }
 
-#guess-img {
+.untouchable {
+  touch-action: none;
 }
 
 .guess-img-zoomout {
+  z-index: 8;
   max-width: 80rem;
   max-height: 50rem;
   cursor: zoom-in;
+  box-shadow: 2px 2px 6px grey;
 }
 
 .guess-img-zoomin {
+  z-index: 9;
   cursor: zoom-out;
   height: 100vh;
-  bottom: 0;
-  position: absolute;
+  /* INFO: all 0 ensure the image stay middle when used with absolute position */
+  top: 0;
   left: 0;
+  bottom: 0;
   right: 0;
+  position: absolute;
   margin: auto;
+}
+
+#overlay {
+}
+
+#overlay-bg {
+  z-index: 8;
+  left: 0;
+  top: 0;
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  background-color: grey;
+  display: flex;
+  align-items: center;
+}
+
+#overlay-img {
+  width: 100vw;
+  /* height: 100vh; */
 }
 
 .answer-div {
@@ -84,50 +141,104 @@ body {
 
 .button-div {
   /* max width of image + padding of flipbox front */
-  width: 100%;
+  width: calc(500px + 20px + 20px + 100px);
   display: flex;
   justify-content: center;
-  gap: 150px;
+  align-items: center;
+  flex: 1;
 }
 
 .answer-button {
   font-size: 30px;
+  font-style: italic;
+  font-weight: 600;
   height: 60px;
   width: 100px;
-  border-radius: 5px;
-  border: 1px solid rgb(111, 110, 105);
-  color: white;
+  border-radius: 2px;
 }
 
 .answer-button:disabled {
   cursor: not-allowed;
 }
 
-#yes-button {
-  background: rgb(102, 128, 11);
-}
-#yes-button:hover {
-  background: rgb(135, 154, 57);
-}
-#yes-button:active {
-  background: rgb(102, 128, 11);
+#no-button {
+  flex: 0.3;
+  border: 1px solid #3e5f9d;
+  background-color: transparent;
+  color: #3e5f9d;
+  transition:
+    background-color,
+    color 0.5s;
 }
 
-#no-button {
+#no-button:hover {
+  color: white;
+  background: #3e5f9d;
+}
+
+#no-button:active {
+  background: #6c87b2;
+}
+
+#yes-button {
+  flex: 0.3;
+  border: 1px solid rgb(175, 48, 41);
+  background-color: transparent;
+  color: rgb(175, 48, 41);
+  transition:
+    background-color,
+    color 0.5s;
+}
+#yes-button:hover {
+  color: white;
   background: rgb(175, 48, 41);
 }
-#no-button:hover {
+#yes-button:active {
   background: rgb(209, 77, 65);
 }
-#no-button:active {
-  background: rgb(175, 48, 41);
+
+.progress {
+  flex: 1;
+  width: 15rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.progress-text {
+  font-size: 20px;
+  color: rgb(135, 154, 57);
+}
+
+.progress-container {
+  height: 3rem;
+  width: 12rem;
+  border: 1px solid rgb(135, 154, 57);
+  border-radius: 2px;
+}
+
+.progress-bar {
+  height: 3rem;
+  background-color: rgb(135, 154, 57);
+
+  /* transition: width 1s ease-in-out; */
 }
 
 @media (width < 90rem) {
   .quest-content {
     width: 100%;
   }
+
   .guess-img-zoomout {
-    max-width: 38rem;
+    max-width: 90vw;
+  }
+
+  .button-div {
+    width: 90vw;
+  }
+
+  .answer-button {
+    font-size: 20px;
   }
 }

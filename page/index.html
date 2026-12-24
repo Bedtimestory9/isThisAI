@@ -1,23 +1,20 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta http-equiv="content-type" content="text/html" charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
     <title>Is this AI?</title>
     <link href="/static/style.css" type="text/css" rel="stylesheet" />
   </head>
 
   <body>
-    <div id="overlay"></div>
     <div class="quest-div">
       <div class="quest-content">
+        <div class="toast-div"><p class="toast"></p></div>
         <div class="is-this-ai">
-          <b>Is this AI? </b>
-          {{ if le .Data.ID .ContainerSize }}
-          <b class="progress">{{ .Data.ID }} / {{ .ContainerSize }}</b>
-          {{ end }}
+          <p class="banner">is this AI?</p>
         </div>
-        {{ if le .Data.ID .ContainerSize }}
+        {{ if le .Data.ID .TotalImages }}
         <img
           id="guess-img"
           class="guess-img-zoomout"
@@ -35,15 +32,41 @@
         <div class="answer-div">
           <div class="button-div">
             <button class="answer-button" id="yes-button" type="button">
-              Yes
+              AI
             </button>
+            <div class="progress">
+              {{ if le .Data.ID .TotalImages }}
+              <b class="progress-text">{{ .Data.ID }} / {{ .TotalImages }}</b>
+              <div class="progress-container">
+                <div class="progress-bar"></div>
+              </div>
+              {{ end }}
+            </div>
             <button class="answer-button" id="no-button" type="button">
-              No
+              Not AI
             </button>
           </div>
         </div>
       </div>
     </div>
+    <div id="overlay" class="hide">
+      <div id="overlay-bg">
+        <img
+          id="overlay-img"
+          class="hide"
+          src="/asset/{{ .Data.ID }}.jpeg"
+          alt="overlay on image to guess"
+        />
+      </div>
+    </div>
     <script src="/static/script.js"></script>
+    <script>
+      const progress = document.querySelector(".progress-bar");
+      const parsedID = parseInt("{{ .Data.ID }}");
+      const parsedTotalImages = parseInt("{{ .TotalImages }}");
+      calWidth = (parsedID / parsedTotalImages) * 100;
+      // INFO: console will error on last image
+      progress.setAttribute("style", `width: ${calWidth}%;`);
+    </script>
   </body>
 </html>
