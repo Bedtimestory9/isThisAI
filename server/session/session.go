@@ -122,7 +122,7 @@ func (s *SessionManager) CookieMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-func (s *SessionManager) ImageHandler() http.Handler {
+func (s *SessionManager) PageHandler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctx := r.Context()
 

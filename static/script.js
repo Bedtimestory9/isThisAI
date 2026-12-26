@@ -6,26 +6,29 @@ const questDiv = document.querySelector(".quest-div");
 const banner = document.querySelector(".banner");
 const bannerDiv = document.querySelector(".is-this-ai");
 const overlay = document.querySelector("#overlay");
+const overlayBg = document.querySelector("#overlay-bg");
 const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
+const closeButton = document.querySelector("#close-button");
 const SLEEP_TIME = 3_000;
 void (async function () {
-    if (yesButton == null ||
-        noButton == null ||
-        guessImg == null ||
-        questDiv == null ||
-        banner == null ||
-        bannerDiv == null ||
-        deviceMeta == null ||
-        overlay == null ||
-        overlayImage == null) {
+    if (yesButton === null ||
+        noButton === null ||
+        guessImg === null ||
+        questDiv === null ||
+        banner === null ||
+        bannerDiv === null ||
+        deviceMeta === null || overlay === null ||
+        overlayImage === null ||
+        overlayBg === null ||
+        closeButton === null) {
         document.body.innerText = "Some of the elements declared don't exist.";
     }
     else {
         guessImg.addEventListener("click", () => {
             overlayImage.classList.toggle("hide");
+            overlayImage.classList.toggle("untouchable");
             overlay.classList.toggle("hide");
-            questDiv.classList.toggle("untouchable");
             if (guessImg.classList.contains("guess-img-zoomin")) {
                 // INFO:This will allow the zoomin image to expand the viewport
                 // however, the wiggle room will be back and there's no way to fix it
@@ -36,10 +39,10 @@ void (async function () {
                 deviceMeta.setAttribute("content", "width=device-width");
             }
         });
-        overlayImage.addEventListener("click", () => {
+        closeButton.addEventListener("click", () => {
             overlayImage.classList.toggle("hide");
+            overlayImage.classList.toggle("untouchable");
             overlay.classList.toggle("hide");
-            questDiv.classList.toggle("untouchable");
         });
         yesButton.addEventListener("click", async () => {
             // const answerUrl = "http://localhost:4321/answer"; // Dev

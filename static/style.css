@@ -124,13 +124,54 @@ body {
   height: 100vh;
   width: 100vw;
   background-color: grey;
+  opacity: 0.8;
+}
+
+.overlay-content {
+  z-index: 9;
+
+  left: 0;
+  top: 0;
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+}
+
+.close-button-div {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+#close-button {
+  margin: 0.8em;
+  border: 2px solid #f0ebdf;
+  background-color: transparent;
+  border-radius: 50%;
+  height: 4rem;
+  width: 4rem;
+  font-size: 3em;
+  color: #f0ebdf;
+}
+
+#close-button:hover {
+  background-color: #f0ebdf;
+  color: grey;
+  cursor: pointer;
+}
+
+.overlay-img-div {
+  height: 90%;
 }
 
 #overlay-img {
-  width: 100vw;
-  /* height: 100vh; */
+  max-height: 90%;
+  max-width: 100%;
 }
 
 .answer-div {
@@ -225,13 +266,24 @@ body {
   /* transition: width 1s ease-in-out; */
 }
 
-@media (width < 90rem) {
+/* INFO: using rem will not equalize screen px */
+@media (max-width: 900px) {
   .quest-content {
     width: 100%;
   }
 
+  #close-button {
+    height: 3rem;
+    width: 3rem;
+    font-size: 1.5rem;
+  }
+
   .guess-img-zoomout {
     max-width: 90vw;
+  }
+
+  .overlay-content {
+    padding-top: 50%;
   }
 
   .button-div {

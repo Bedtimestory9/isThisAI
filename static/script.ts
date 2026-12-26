@@ -9,9 +9,12 @@ const questDiv = document.querySelector<HTMLDivElement>(".quest-div");
 const banner = document.querySelector<HTMLDivElement>(".banner");
 const bannerDiv = document.querySelector<HTMLDivElement>(".is-this-ai");
 const overlay = document.querySelector<HTMLDivElement>("#overlay");
+const overlayBg = document.querySelector<HTMLDivElement>("#overlay-bg");
 
 const yesButton = document.querySelector<HTMLButtonElement>("#yes-button");
 const noButton = document.querySelector<HTMLButtonElement>("#no-button");
+const closeButton = document.querySelector<HTMLButtonElement>("#close-button");
+
 
 type Image = {
   id: number;
@@ -22,22 +25,23 @@ const SLEEP_TIME = 3_000;
 
 void (async function () {
   if (
-    yesButton == null ||
-    noButton == null ||
-    guessImg == null ||
-    questDiv == null ||
-    banner == null ||
-    bannerDiv == null ||
-    deviceMeta == null ||
-    overlay == null ||
-    overlayImage == null
+    yesButton === null ||
+    noButton === null ||
+    guessImg === null ||
+    questDiv === null ||
+    banner === null ||
+    bannerDiv === null ||
+    deviceMeta === null || overlay === null ||
+    overlayImage === null ||
+    overlayBg === null ||
+    closeButton === null
   ) {
     document.body.innerText = "Some of the elements declared don't exist.";
   } else {
     guessImg.addEventListener("click", () => {
       overlayImage.classList.toggle("hide");
+      overlayImage.classList.toggle("untouchable");
       overlay.classList.toggle("hide");
-      questDiv.classList.toggle("untouchable");
 
       if (guessImg.classList.contains("guess-img-zoomin")) {
         // INFO:This will allow the zoomin image to expand the viewport
@@ -52,10 +56,10 @@ void (async function () {
       }
     });
 
-    overlayImage.addEventListener("click", () => {
+    closeButton.addEventListener("click", () => {
       overlayImage.classList.toggle("hide");
+      overlayImage.classList.toggle("untouchable");
       overlay.classList.toggle("hide");
-      questDiv.classList.toggle("untouchable");
     })
 
     yesButton.addEventListener("click", async () => {
@@ -143,3 +147,4 @@ void (async function () {
     });
   }
 })();
+

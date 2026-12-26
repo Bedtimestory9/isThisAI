@@ -13,14 +13,9 @@ func main() {
 	assetFS := http.FileServer(http.Dir("./asset"))
 	http.Handle("/asset/", http.StripPrefix("/asset/", assetFS))
 
-	// serve random files
-	http.HandleFunc("/sample.xliff", func(w http.ResponseWriter, h *http.Request) {
-		http.ServeFile(w, h, "./filesToServe/vendor-review_lilt_aem_xlf_en-US_zh-CN_Tran_safety-certification.xlf.zhCN.xliff")
-	})
-
 	sm := session.InitSessManager()
 
-	http.Handle("/", sm.CookieMiddleware(sm.ImageHandler()))
+	http.Handle("/", sm.CookieMiddleware(sm.PageHandler()))
 	// INFO: For now the only way to hide the answer is to hide this endpoint
 	http.Handle("/answer", sm.CookieMiddleware(sm.AnswerMiddleware(sm.AfterAnswerHandler())))
 
