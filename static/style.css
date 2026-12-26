@@ -157,6 +157,9 @@ body {
   width: 4rem;
   font-size: 3em;
   color: #f0ebdf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 #close-button:hover {

@@ -27,7 +27,7 @@ void (async function () {
     else {
         guessImg.addEventListener("click", () => {
             overlayImage.classList.toggle("hide");
-            overlayImage.classList.toggle("untouchable");
+            overlayBg.classList.toggle("untouchable");
             overlay.classList.toggle("hide");
             if (guessImg.classList.contains("guess-img-zoomin")) {
                 // INFO:This will allow the zoomin image to expand the viewport
@@ -41,7 +41,7 @@ void (async function () {
         });
         closeButton.addEventListener("click", () => {
             overlayImage.classList.toggle("hide");
-            overlayImage.classList.toggle("untouchable");
+            overlayBg.classList.toggle("untouchable");
             overlay.classList.toggle("hide");
         });
         yesButton.addEventListener("click", async () => {
