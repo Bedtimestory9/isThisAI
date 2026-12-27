@@ -10,25 +10,26 @@
   <body>
     <div class="quest-div">
       <div class="quest-content">
-        <div class="toast-div"><p class="toast"></p></div>
         <div class="is-this-ai">
           <p class="banner">is this AI?</p>
         </div>
-        {{ if le .Data.ID .TotalImages }}
-        <img
-          id="guess-img"
-          class="guess-img-zoomout"
-          src="/asset/{{ .Data.ID }}.jpeg"
-          alt="image to guess"
-        />
-        {{ else }}
-        <img
-          id="guess-img"
-          class="guess-img-zoomout"
-          src="/asset/woohoo.gif"
-          alt="woohoo"
-        />
-        {{ end }}
+        <div class="zoomout-img-container">
+          {{ if le .Data.ID .TotalImages }}
+          <img
+            id="guess-img"
+            class="guess-img-zoomout"
+            src="/asset/{{ .Data.ID }}.jpeg"
+            alt="image to guess"
+          />
+          {{ else }}
+          <img
+            id="guess-img"
+            class="guess-img-zoomout"
+            src="/asset/woohoo.gif"
+            alt="woohoo"
+          />
+          {{ end }}
+        </div>
         <div class="answer-div">
           <div class="button-div">
             <button class="answer-button" id="yes-button" type="button">
@@ -52,7 +53,7 @@
     <div id="overlay" class="hide">
       <div class="overlay-content">
         <div class="close-button-div">
-          <button id="close-button" type="button">✖</button>
+          <button id="close-button" type="button">⛌</button>
         </div>
         <div class="overlay-img-div">
           <img

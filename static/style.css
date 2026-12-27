@@ -1,7 +1,6 @@
 html {
   font-size: 62.5%;
   box-sizing: border-box;
-  margin: 0;
   overflow-x: hidden;
 }
 
@@ -9,11 +8,11 @@ body {
   font:
     1em "Fira Sans",
     sans-serif;
-  background-color: #f0ebdf;
+  margin: 0;
+  background-color: whitesmoke;
 }
 
 .quest-div {
-  height: 90vh;
   display: flex;
   align-items: center;
 }
@@ -26,12 +25,14 @@ body {
 }
 
 .is-this-ai {
-  border-bottom: 1px #3e5f9d solid;
+  /* border-bottom: 1px #3e5f9d solid; */
+  box-shadow: 1px 1px 2px grey;
+  background-color: #f0ebdf;
+  border-radius: 4px;
   font-style: italic;
   font-weight: 600;
   width: 100%;
   height: 10rem;
-  position: fixed;
   top: 0;
   font-size: 7rem;
   display: flex;
@@ -48,40 +49,15 @@ body {
   text-transform: capitalize;
 }
 
-/* .toast-div { */
-/*   display: flex; */
-/*   justify-content: center; */
-/*   /* can not use `fixed`, z-index will not work */
-*/
-/*   position: absolute; */
-/*   top: 12rem; */
-/* } */
-
-
-/* .toast { */
-/*   /* INFO: without margin:0, browser will generate user agent stylesheet and blow this all up */ */
-/*   font: */
-/*     2em "Fira Sans", */
-/*     sans-serif; */
-/*   margin: 0; */
-/*   max-width: 70vw; */
-/*   z-index: 9; */
-/*   /* width: 70vw; */ */
-/*   color: #343331; */
-/*   padding: 0.8em; */
-/*   border-radius: 2px; */
-/*   border-width: 1px; */
-/*   border-style: solid; */
-/*   border-color: transparent; */
-/*   opacity: 0.9; */
-/* } */
-
-.img-div {
-  /* image + padding of flipbox front + 100px of empty space */
-  width: calc(500px + 20px + 20px + 100px);
+.zoomout-img-container {
+  height: 60vh;
+  margin: 2rem 0;
   display: flex;
-  justify-content: center;
   align-items: center;
+  border-radius: 4x;
+  /* border: 2px solid grey; */
+  box-shadow: 1px 1px 4px grey;
+  background-color: #f0ebdf;
 }
 
 .hide {
@@ -97,7 +73,7 @@ body {
   max-width: 80rem;
   max-height: 50rem;
   cursor: zoom-in;
-  box-shadow: 2px 2px 6px grey;
+  /* box-shadow: 2px 2px 6px grey; */
 }
 
 .guess-img-zoomin {
@@ -169,36 +145,40 @@ body {
 }
 
 .overlay-img-div {
-  height: 90%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 #overlay-img {
-  max-height: 90%;
-  max-width: 100%;
+  /* accounting the button div */
+  max-height: 90vh;
 }
 
 .answer-div {
-  height: 10rem;
+  height: 13rem;
   display: flex;
   justify-content: center;
 }
 
 .button-div {
-  /* max width of image + padding of flipbox front */
-  width: calc(500px + 20px + 20px + 100px);
+  /* max width of image */
+  width: 80rem;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  flex: 1;
 }
 
 .answer-button {
   font-size: 30px;
   font-style: italic;
   font-weight: 600;
-  height: 60px;
-  width: 100px;
-  border-radius: 2px;
+  height: 6rem;
+  width: 12rem;
+  border-radius: 4px;
+  background-color: #f0ebdf;
+  border: none;
+  box-shadow: 1px 1px 2px grey;
 }
 
 .answer-button:disabled {
@@ -206,9 +186,7 @@ body {
 }
 
 #no-button {
-  flex: 0.3;
-  border: 1px solid #3e5f9d;
-  background-color: transparent;
+  /* background-color: transparent; */
   color: #3e5f9d;
   transition:
     background-color,
@@ -225,9 +203,7 @@ body {
 }
 
 #yes-button {
-  flex: 0.3;
-  border: 1px solid rgb(175, 48, 41);
-  background-color: transparent;
+  /* background-color: transparent; */
   color: rgb(175, 48, 41);
   transition:
     background-color,
@@ -242,8 +218,6 @@ body {
 }
 
 .progress {
-  flex: 1;
-  width: 15rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -251,20 +225,31 @@ body {
 }
 
 .progress-text {
-  font-size: 20px;
-  color: rgb(135, 154, 57);
+  position: absolute;
+  /* INFO: ok I'm pretty proud of this bordered text creation, it looks like pixelated */
+  text-shadow:
+    1px 0px rgb(135, 154, 57),
+    -1px 0px rgb(135, 154, 57),
+    0px 1px rgb(135, 154, 57),
+    0px -1px rgb(135, 154, 57);
+  font-size: 1.5rem;
+  color: white;
 }
 
 .progress-container {
   height: 3rem;
   width: 12rem;
-  border: 1px solid rgb(135, 154, 57);
-  border-radius: 2px;
+  /* border: 1px solid rgb(135, 154, 57); */
+  border-radius: 4px;
+  background-color: #f0ebdf;
+  /* border: none; */
+  box-shadow: 1px 1px 2px grey;
 }
 
 .progress-bar {
   height: 3rem;
   background-color: rgb(135, 154, 57);
+  border-radius: 4px 0 0 4px;
 
   /* transition: width 1s ease-in-out; */
 }
@@ -278,15 +263,19 @@ body {
   #close-button {
     height: 3rem;
     width: 3rem;
-    font-size: 1.5rem;
+    font-size: 2rem;
   }
 
   .guess-img-zoomout {
     max-width: 90vw;
   }
 
-  .overlay-content {
-    padding-top: 50%;
+  #overlay-img {
+    max-width: 100%;
+  }
+
+  .progress {
+    height: 5rem;
   }
 
   .button-div {
@@ -295,5 +284,7 @@ body {
 
   .answer-button {
     font-size: 20px;
+    width: 10rem;
+    height: 5rem;
   }
 }

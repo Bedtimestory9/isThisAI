@@ -7,6 +7,7 @@ const banner = document.querySelector(".banner");
 const bannerDiv = document.querySelector(".is-this-ai");
 const overlay = document.querySelector("#overlay");
 const overlayBg = document.querySelector("#overlay-bg");
+const overlayContent = document.querySelector(".overlay-content");
 const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
 const closeButton = document.querySelector("#close-button");
@@ -20,6 +21,7 @@ void (async function () {
         bannerDiv === null ||
         deviceMeta === null || overlay === null ||
         overlayImage === null ||
+        overlayContent === null ||
         overlayBg === null ||
         closeButton === null) {
         document.body.innerText = "Some of the elements declared don't exist.";
@@ -27,8 +29,15 @@ void (async function () {
     else {
         guessImg.addEventListener("click", () => {
             overlayImage.classList.toggle("hide");
-            overlayBg.classList.toggle("untouchable");
             overlay.classList.toggle("hide");
+            overlayContent.addEventListener("wheel", event => {
+                // INFO: in chrome, pinch event is wheel + ctrl key
+                const { ctrlKey } = event;
+                if (ctrlKey) {
+                    event.preventDefault();
+                    return;
+                }
+            });
             if (guessImg.classList.contains("guess-img-zoomin")) {
                 // INFO:This will allow the zoomin image to expand the viewport
                 // however, the wiggle room will be back and there's no way to fix it
@@ -44,9 +53,17 @@ void (async function () {
             overlayBg.classList.toggle("untouchable");
             overlay.classList.toggle("hide");
         });
+        questDiv.addEventListener("wheel", event => {
+            // INFO: in chrome, pinch event is wheel + ctrl key
+            const { ctrlKey } = event;
+            if (ctrlKey) {
+                event.preventDefault();
+                return;
+            }
+        });
         yesButton.addEventListener("click", async () => {
-            // const answerUrl = "http://localhost:4321/answer"; // Dev
-            const answerUrl = "https://xreality.space:4322/answer"; // Prod
+            const answerUrl = "http://localhost:4321/answer"; // Dev
+            // const answerUrl = "https://xreality.space:4322/answer"; // Prod
             const res = await fetch(answerUrl, {
                 method: "POST",
                 credentials: "include",
@@ -82,8 +99,8 @@ void (async function () {
             }
         });
         noButton.addEventListener("click", async () => {
-            // const answerUrl = "http://localhost:4321/answer"; // Dev
-            const answerUrl = "https://xreality.space:4322/answer"; // Prod
+            const answerUrl = "http://localhost:4321/answer"; // Dev
+            // const answerUrl = "https://xreality.space:4322/answer"; // Prod
             const res = await fetch(answerUrl, {
                 method: "POST",
                 credentials: "include",

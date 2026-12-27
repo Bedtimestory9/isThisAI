@@ -10,6 +10,7 @@ const banner = document.querySelector<HTMLDivElement>(".banner");
 const bannerDiv = document.querySelector<HTMLDivElement>(".is-this-ai");
 const overlay = document.querySelector<HTMLDivElement>("#overlay");
 const overlayBg = document.querySelector<HTMLDivElement>("#overlay-bg");
+const overlayContent = document.querySelector<HTMLDivElement>(".overlay-content");
 
 const yesButton = document.querySelector<HTMLButtonElement>("#yes-button");
 const noButton = document.querySelector<HTMLButtonElement>("#no-button");
@@ -33,6 +34,7 @@ void (async function () {
     bannerDiv === null ||
     deviceMeta === null || overlay === null ||
     overlayImage === null ||
+    overlayContent === null ||
     overlayBg === null ||
     closeButton === null
   ) {
@@ -40,8 +42,16 @@ void (async function () {
   } else {
     guessImg.addEventListener("click", () => {
       overlayImage.classList.toggle("hide");
-      overlayBg.classList.toggle("untouchable");
       overlay.classList.toggle("hide");
+
+      overlayContent.addEventListener("wheel", event => {
+        // INFO: in chrome, pinch event is wheel + ctrl key
+        const { ctrlKey } = event
+        if (ctrlKey) {
+          event.preventDefault()
+          return
+        }
+      })
 
       if (guessImg.classList.contains("guess-img-zoomin")) {
         // INFO:This will allow the zoomin image to expand the viewport
@@ -62,9 +72,18 @@ void (async function () {
       overlay.classList.toggle("hide");
     })
 
+    questDiv.addEventListener("wheel", event => {
+      // INFO: in chrome, pinch event is wheel + ctrl key
+      const { ctrlKey } = event
+      if (ctrlKey) {
+        event.preventDefault()
+        return
+      }
+    })
+
     yesButton.addEventListener("click", async () => {
-      // const answerUrl = "http://localhost:4321/answer"; // Dev
-      const answerUrl = "https://xreality.space:4322/answer"; // Prod
+      const answerUrl = "http://localhost:4321/answer"; // Dev
+      // const answerUrl = "https://xreality.space:4322/answer"; // Prod
       const res = await fetch(answerUrl, {
         method: "POST",
         credentials: "include",
@@ -104,8 +123,8 @@ void (async function () {
     });
 
     noButton.addEventListener("click", async () => {
-      // const answerUrl = "http://localhost:4321/answer"; // Dev
-      const answerUrl = "https://xreality.space:4322/answer"; // Prod
+      const answerUrl = "http://localhost:4321/answer"; // Dev
+      // const answerUrl = "https://xreality.space:4322/answer"; // Prod
       const res = await fetch(answerUrl, {
         method: "POST",
         credentials: "include",
