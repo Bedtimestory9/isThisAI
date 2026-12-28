@@ -52,12 +52,43 @@ body {
 .zoomout-img-container {
   height: 60vh;
   margin: 2rem 0;
+}
+
+.flip-box-inner {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.zoomout-img-container:hover .flip-box-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-box-front,
+.flip-box-back {
+  width: 80rem;
+  height: 100%;
+  position: absolute;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   border-radius: 4x;
   /* border: 2px solid grey; */
   box-shadow: 1px 1px 4px grey;
   background-color: #f0ebdf;
+}
+
+.flip-box-front {
+}
+
+.flip-box-back {
+  transform: rotateY(180deg);
 }
 
 .hide {

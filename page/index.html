@@ -14,21 +14,26 @@
           <p class="banner">is this AI?</p>
         </div>
         <div class="zoomout-img-container">
-          {{ if le .Data.ID .TotalImages }}
-          <img
-            id="guess-img"
-            class="guess-img-zoomout"
-            src="/asset/{{ .Data.ID }}.jpeg"
-            alt="image to guess"
-          />
-          {{ else }}
-          <img
-            id="guess-img"
-            class="guess-img-zoomout"
-            src="/asset/woohoo.gif"
-            alt="woohoo"
-          />
-          {{ end }}
+          <div class="flip-box-inner">
+            <div class="flip-box-front">
+              {{ if le .Data.ID .TotalImages }}
+              <img
+                id="guess-img"
+                class="guess-img-zoomout"
+                src="/asset/{{ .Data.ID }}.jpeg"
+                alt="image to guess"
+              />
+              {{ else }}
+              <img
+                id="guess-img"
+                class="guess-img-zoomout"
+                src="/asset/woohoo.gif"
+                alt="woohoo"
+              />
+              {{ end }}
+            </div>
+            <div class="flip-box-back"></div>
+          </div>
         </div>
         <div class="answer-div">
           <div class="button-div">
