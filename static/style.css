@@ -9,7 +9,7 @@ body {
     1em "Fira Sans",
     sans-serif;
   margin: 0;
-  background-color: whitesmoke;
+  /* background-color: #1b2338; */
 }
 
 .quest-div {
@@ -52,6 +52,7 @@ body {
 .zoomout-img-container {
   height: 60vh;
   margin: 2rem 0;
+  perspective: 1000px;
 }
 
 .flip-box-inner {
@@ -90,6 +91,15 @@ body {
 
 .flip-box-back {
   transform: rotateY(180deg);
+}
+
+.next-img-div {
+  width: 100%;
+  align-self: end;
+}
+
+.next-img-button-div {
+  justify-self: end;
 }
 
 .hide {
@@ -263,7 +273,7 @@ body {
     1px 0px white,
     0px 1px white;
   font-size: 1.5rem;
-  color: rgb(135, 154, 57);
+  color: #3e5f9d;
 }
 
 .progress-container {
@@ -278,7 +288,7 @@ body {
 
 .progress-bar {
   height: 3rem;
-  background-color: rgb(135, 154, 57);
+  background-color: #3e5f9d;
   border-radius: 4px 0 0 4px;
 
   /* transition: width 1s ease-in-out; */
