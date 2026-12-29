@@ -64,9 +64,10 @@ body {
   transition: transform 0.5s;
 }
 
-.zoomout-img-container:hover .flip-box-inner {
-  transform: rotateY(180deg);
-}
+/* INFO: this is for reference on the flipping */
+/* .zoomout-img-container:hover .flip-box-inner { */
+/*   transform: rotateY(180deg); */
+/* } */
 
 .flip-box-front,
 .flip-box-back {
@@ -259,12 +260,10 @@ body {
   position: absolute;
   /* INFO: ok I'm pretty proud of this bordered text creation, it looks like pixelated */
   text-shadow:
-    1px 0px rgb(135, 154, 57),
-    -1px 0px rgb(135, 154, 57),
-    0px 1px rgb(135, 154, 57),
-    0px -1px rgb(135, 154, 57);
+    1px 0px white,
+    0px 1px white;
   font-size: 1.5rem;
-  color: white;
+  color: rgb(135, 154, 57);
 }
 
 .progress-container {
@@ -298,6 +297,11 @@ body {
   }
 
   .guess-img-zoomout {
+    max-width: 90vw;
+  }
+
+  .flip-box-front,
+  .flip-box-back {
     max-width: 90vw;
   }
 

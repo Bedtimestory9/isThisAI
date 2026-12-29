@@ -8,6 +8,7 @@ const bannerDiv = document.querySelector(".is-this-ai");
 const overlay = document.querySelector("#overlay");
 const overlayBg = document.querySelector("#overlay-bg");
 const overlayContent = document.querySelector(".overlay-content");
+const flipBoxInner = document.querySelector(".flip-box-inner");
 const yesButton = document.querySelector("#yes-button");
 const noButton = document.querySelector("#no-button");
 const closeButton = document.querySelector("#close-button");
@@ -19,11 +20,13 @@ void (async function () {
         questDiv === null ||
         banner === null ||
         bannerDiv === null ||
-        deviceMeta === null || overlay === null ||
+        deviceMeta === null ||
+        overlay === null ||
         overlayImage === null ||
         overlayContent === null ||
         overlayBg === null ||
-        closeButton === null) {
+        closeButton === null ||
+        flipBoxInner == null) {
         document.body.innerText = "Some of the elements declared don't exist.";
     }
     else {
